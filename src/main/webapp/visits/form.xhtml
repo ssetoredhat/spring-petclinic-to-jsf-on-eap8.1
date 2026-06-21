@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+<ui:composition template="/WEB-INF/templates/layout.xhtml">
+    <ui:define name="title">New Visit - PetClinic</ui:define>
+    <ui:define name="content">
+        <f:metadata>
+            <f:viewParam name="ownerId" value="#{visitBean.ownerId}"/>
+            <f:viewParam name="petId" value="#{visitBean.petId}"/>
+            <f:viewAction action="#{visitBean.init}"/>
+        </f:metadata>
+
+        <h2>New Visit</h2>
+
+        <h:form>
+            <div class="form-group mb-3">
+                <label>Owner</label>
+                <p class="form-control-plaintext"><h:outputText value="#{visitBean.owner.firstName} #{visitBean.owner.lastName}"/></p>
+            </div>
+
+            <div class="form-group mb-3">
+                <label>Pet</label>
+                <p class="form-control-plaintext"><h:outputText value="#{visitBean.pet.name}"/></p>
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="date">Date</label>
+                <p:datePicker id="date" value="#{visitBean.visit.date}"
+                              pattern="yyyy-MM-dd"
+                              showIcon="true"
+                              styleClass="form-control"
+                              required="true"
+                              requiredMessage="Visit date is required"/>
+                <h:message for="date" styleClass="text-danger"/>
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="description">Description</label>
+                <h:inputTextarea id="description" value="#{visitBean.visit.description}"
+                                 styleClass="form-control" rows="3" required="true"
+                                 requiredMessage="Description is required"/>
+                <h:message for="description" styleClass="text-danger"/>
+            </div>
+
+            <div class="form-group mb-3">
+                <h:commandButton value="Add Visit" action="#{visitBean.save()}"
+                                 styleClass="btn btn-primary"/>
+                <span> </span>
+                <h:link outcome="/owners/details" value="Cancel" styleClass="btn btn-secondary">
+                    <f:param name="ownerId" value="#{visitBean.ownerId}"/>
+                </h:link>
+            </div>
+        </h:form>
+    </ui:define>
+</ui:composition>
+</html>

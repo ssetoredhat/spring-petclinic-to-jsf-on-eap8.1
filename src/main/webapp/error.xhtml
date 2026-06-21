@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html">
+<ui:composition template="/WEB-INF/templates/layout.xhtml">
+    <ui:define name="title">Error - PetClinic</ui:define>
+    <ui:define name="content">
+        <h2>Something happened...</h2>
+
+        <div class="alert alert-danger">
+            <h4>Error Details</h4>
+            <p><strong>Type:</strong> <h:outputText value="#{errorBean.exceptionType}"/></p>
+            <p><strong>Message:</strong> <h:outputText value="#{errorBean.exceptionMessage}"/></p>
+        </div>
+
+        <p>
+            <h:graphicImage library="images" name="pets.png" alt="Pets" style="max-width: 400px;"/>
+        </p>
+
+        <p>
+            <h:link outcome="/index" value="Go to Home Page" styleClass="btn btn-primary"/>
+        </p>
+    </ui:define>
+</ui:composition>
+</html>

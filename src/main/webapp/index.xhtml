@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html">
+<ui:composition template="/WEB-INF/templates/layout.xhtml">
+    <ui:define name="title">Welcome - PetClinic</ui:define>
+    <ui:define name="content">
+        <h2 class="text-center my-4"><h:outputText value="#{msg['welcome']}"/></h2>
+        <div class="row">
+            <div class="col-md-12">
+                <h:graphicImage library="images" name="pets.png" alt="Pets" class="img-fluid mx-auto d-block" style="max-width: 600px;"/>
+            </div>
+        </div>
+    </ui:define>
+</ui:composition>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+<ui:composition template="/WEB-INF/templates/layout.xhtml">
+    <ui:define name="title">Pet Form - PetClinic</ui:define>
+    <ui:define name="content">
+        <f:metadata>
+            <f:viewParam name="ownerId" value="#{petBean.ownerId}"/>
+            <f:viewParam name="petId" value="#{petBean.petId}"/>
+            <f:viewAction action="#{petBean.init}"/>
+        </f:metadata>
+
+        <h2>
+            <h:outputText value="New Pet" rendered="#{petBean.pet.new}"/>
+            <h:outputText value="Update Pet" rendered="#{!petBean.pet.new}"/>
+        </h2>
+
+        <h:form>
+            <div class="form-group mb-3">
+                <label>Owner</label>
+                <p class="form-control-plaintext"><h:outputText value="#{petBean.owner.firstName} #{petBean.owner.lastName}"/></p>
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="name">Name</label>
+                <h:inputText id="name" value="#{petBean.pet.name}"
+                             styleClass="form-control" required="true"
+                             requiredMessage="Pet name is required"/>
+                <h:message for="name" styleClass="text-danger"/>
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="birthDate">Birth Date</label>
+                <p:datePicker id="birthDate" value="#{petBean.pet.birthDate}"
+                              pattern="yyyy-MM-dd"
+                              showIcon="true"
+                              styleClass="form-control"
+                              required="true"
+                              requiredMessage="Birth date is required"/>
+                <h:message for="birthDate" styleClass="text-danger"/>
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="type">Type</label>
+                <h:selectOneMenu id="type" value="#{petBean.pet.type}"
+                                 converter="petTypeConverter"
+                                 styleClass="form-control" required="true"
+                                 requiredMessage="Pet type is required">
+                    <f:selectItem itemLabel="Select type..." itemValue="#{null}" noSelectionOption="true"/>
+                    <f:selectItems value="#{petBean.petTypes}" var="petType"
+                                   itemLabel="#{petType.name}" itemValue="#{petType}"/>
+                </h:selectOneMenu>
+                <h:message for="type" styleClass="text-danger"/>
+            </div>
+
+            <div class="form-group mb-3">
+                <h:commandButton value="#{petBean.pet.isNew() ? 'Add Pet' : 'Update Pet'}"
+                                 action="#{petBean.save()}"
+                                 styleClass="btn btn-primary"/>
+                <span> </span>
+                <h:link outcome="/owners/details" value="Cancel" styleClass="btn btn-secondary">
+                    <f:param name="ownerId" value="#{petBean.ownerId}"/>
+                </h:link>
+            </div>
+        </h:form>
+    </ui:define>
+</ui:composition>
+</html>

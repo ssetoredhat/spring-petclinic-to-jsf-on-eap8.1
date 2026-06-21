@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<ui:composition template="/WEB-INF/templates/layout.xhtml">
+    <ui:define name="title">Owner Details - PetClinic</ui:define>
+    <ui:define name="content">
+        <f:metadata>
+            <f:viewParam name="ownerId" value="#{ownerBean.ownerId}"/>
+            <f:viewAction action="#{ownerBean.init}"/>
+        </f:metadata>
+
+        <h2>Owner Information</h2>
+
+        <table class="table table-striped">
+            <tr>
+                <th>Name</th>
+                <td><h:outputText value="#{ownerBean.owner.firstName} #{ownerBean.owner.lastName}"/></td>
+            </tr>
+            <tr>
+                <th>Address</th>
+                <td><h:outputText value="#{ownerBean.owner.address}"/></td>
+            </tr>
+            <tr>
+                <th>City</th>
+                <td><h:outputText value="#{ownerBean.owner.city}"/></td>
+            </tr>
+            <tr>
+                <th>Telephone</th>
+                <td><h:outputText value="#{ownerBean.owner.telephone}"/></td>
+            </tr>
+        </table>
+
+        <div class="mb-3">
+            <h:link outcome="form" class="btn btn-primary">
+                <f:param name="ownerId" value="#{ownerBean.owner.id}"/>
+                Edit Owner
+            </h:link>
+            <span> </span>
+            <h:link outcome="/pets/form" class="btn btn-success">
+                <f:param name="ownerId" value="#{ownerBean.owner.id}"/>
+                Add New Pet
+            </h:link>
+        </div>
+
+        <h2 class="mt-4">Pets and Visits</h2>
+
+        <ui:repeat value="#{ownerBean.owner.pets}" var="pet">
+            <div class="card mb-3">
+                <div class="card-header">
+                    <h4>
+                        <h:outputText value="#{pet.name}"/>
+                        <h:link outcome="/pets/form" styleClass="btn btn-sm btn-primary float-end">
+                            <f:param name="ownerId" value="#{ownerBean.owner.id}"/>
+                            <f:param name="petId" value="#{pet.id}"/>
+                            Edit Pet
+                        </h:link>
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <table class="table table-sm">
+                        <tr>
+                            <th>Birth Date</th>
+                            <td>
+                                <h:outputText value="#{pet.birthDate}">
+                                    <f:convertDateTime pattern="yyyy-MM-dd" type="localDate"/>
+                                </h:outputText>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Type</th>
+                            <td><h:outputText value="#{pet.type.name}"/></td>
+                        </tr>
+                    </table>
+
+                    <h5>Visits</h5>
+                    <table class="table table-striped table-sm">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <ui:repeat value="#{pet.visits}" var="visit">
+                                <tr>
+                                    <td>
+                                        <h:outputText value="#{visit.date}">
+                                            <f:convertDateTime pattern="yyyy-MM-dd" type="localDate"/>
+                                        </h:outputText>
+                                    </td>
+                                    <td><h:outputText value="#{visit.description}"/></td>
+                                </tr>
+                            </ui:repeat>
+                        </tbody>
+                    </table>
+
+                    <h:link outcome="/visits/form" styleClass="btn btn-sm btn-success">
+                        <f:param name="ownerId" value="#{ownerBean.owner.id}"/>
+                        <f:param name="petId" value="#{pet.id}"/>
+                        Add Visit
+                    </h:link>
+                </div>
+            </div>
+        </ui:repeat>
+    </ui:define>
+</ui:composition>
+</html>

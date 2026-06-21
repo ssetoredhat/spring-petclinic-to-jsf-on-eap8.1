@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+<ui:composition template="/WEB-INF/templates/layout.xhtml">
+    <ui:define name="title">Owners - PetClinic</ui:define>
+
+    <f:metadata>
+        <f:viewParam name="lastName" value="#{ownerListBean.searchLastName}"/>
+        <f:viewAction action="#{ownerListBean.loadResults()}"/>
+    </f:metadata>
+
+    <ui:define name="content">
+        <h2>Owners</h2>
+
+        <p:dataTable value="#{ownerListBean.searchResults}" var="owner"
+                     paginator="true" rows="5"
+                     paginatorPosition="bottom"
+                     styleClass="table table-striped">
+            <p:column headerText="Name">
+                <h:link outcome="details" value="#{owner.firstName} #{owner.lastName}">
+                    <f:param name="ownerId" value="#{owner.id}"/>
+                </h:link>
+            </p:column>
+            <p:column headerText="Address">
+                <h:outputText value="#{owner.address}"/>
+            </p:column>
+            <p:column headerText="City">
+                <h:outputText value="#{owner.city}"/>
+            </p:column>
+            <p:column headerText="Telephone">
+                <h:outputText value="#{owner.telephone}"/>
+            </p:column>
+            <p:column headerText="Pets">
+                <ui:repeat value="#{owner.pets}" var="pet">
+                    <h:outputText value="#{pet.name} "/>
+                </ui:repeat>
+            </p:column>
+        </p:dataTable>
+    </ui:define>
+</ui:composition>
+</html>

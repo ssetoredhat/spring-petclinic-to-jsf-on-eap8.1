@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<datasources xmlns="http://www.jboss.org/ironjacamar/schema">
+  <datasource jndi-name="java:jboss/datasources/PetclinicDS" pool-name="PetclinicDS" enabled="true" use-java-context="true">
+    <connection-url>jdbc:h2:mem:petclinic;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE</connection-url>
+    <driver>h2</driver>
+    <security>
+      <user-name>sa</user-name>
+      <password></password>
+    </security>
+    <validation>
+      <validate-on-match>false</validate-on-match>
+      <background-validation>false</background-validation>
+    </validation>
+  </datasource>
+</datasources>

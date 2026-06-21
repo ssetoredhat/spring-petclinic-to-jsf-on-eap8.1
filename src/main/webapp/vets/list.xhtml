@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui">
+<ui:composition template="/WEB-INF/templates/layout.xhtml">
+    <ui:define name="title">Veterinarians - PetClinic</ui:define>
+    <ui:define name="content">
+        <h2>Veterinarians</h2>
+
+        <p:dataTable value="#{vetBean.vets}" var="vet"
+                     paginator="true" rows="5"
+                     paginatorPosition="bottom"
+                     styleClass="table table-striped">
+            <p:column headerText="Name">
+                <h:outputText value="#{vet.firstName} #{vet.lastName}"/>
+            </p:column>
+            <p:column headerText="Specialties">
+                <ui:repeat value="#{vet.specialties}" var="specialty" varStatus="status">
+                    <h:outputText value="#{specialty.name}"/>
+                    <h:outputText value=", " rendered="#{!status.last}"/>
+                </ui:repeat>
+                <h:outputText value="none" rendered="#{vet.nrOfSpecialties == 0}"/>
+            </p:column>
+        </p:dataTable>
+    </ui:define>
+</ui:composition>
+</html>

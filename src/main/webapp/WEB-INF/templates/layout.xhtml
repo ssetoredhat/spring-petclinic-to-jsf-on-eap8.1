@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+    <meta charset="UTF-8"/>
+    <title><ui:insert name="title">PetClinic</ui:insert></title>
+    <h:outputStylesheet library="css" name="petclinic.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</h:head>
+<h:body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <h:link outcome="/index" class="navbar-brand">
+                <i class="fa fa-home"></i> <h:outputText value="#{msg['welcome']}"/>
+            </h:link>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <h:link outcome="/index" class="nav-link">
+                            <i class="fa fa-home"></i> <h:outputText value="#{msg['home']}"/>
+                        </h:link>
+                    </li>
+                    <li class="nav-item">
+                        <h:link outcome="/owners/find" class="nav-link">
+                            <i class="fa fa-search"></i> <h:outputText value="#{msg['findOwners']}"/>
+                        </h:link>
+                    </li>
+                    <li class="nav-item">
+                        <h:link outcome="/vets/list" class="nav-link">
+                            <i class="fa fa-user-md"></i> <h:outputText value="#{msg['vets']}"/>
+                        </h:link>
+                    </li>
+                    <li class="nav-item">
+                        <h:link outcome="/error" class="nav-link">
+                            <i class="fa fa-exclamation-triangle"></i> Error
+                        </h:link>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="container xd-container">
+            <h:messages globalOnly="true" styleClass="alert alert-info" layout="table"/>
+
+            <ui:insert name="content">
+                <p>Default content</p>
+            </ui:insert>
+
+            <footer class="mt-5 pt-3 border-top text-center">
+                <p class="text-muted">
+                    2026 PetClinic - JSF Example on JBoss EAP 8.1
+                </p>
+            </footer>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</h:body>
+</html>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
+             version="3.0">
+
+  <persistence-unit name="petclinic" transaction-type="JTA">
+    <jta-data-source>java:jboss/datasources/PetclinicDS</jta-data-source>
+
+    <!-- Entity classes -->
+    <class>dev.megascus.samples.jsf.petclinic.model.BaseEntity</class>
+    <class>dev.megascus.samples.jsf.petclinic.model.NamedEntity</class>
+    <class>dev.megascus.samples.jsf.petclinic.model.Person</class>
+    <class>dev.megascus.samples.jsf.petclinic.owner.Owner</class>
+    <class>dev.megascus.samples.jsf.petclinic.owner.Pet</class>
+    <class>dev.megascus.samples.jsf.petclinic.owner.PetType</class>
+    <class>dev.megascus.samples.jsf.petclinic.owner.Visit</class>
+    <class>dev.megascus.samples.jsf.petclinic.vet.Vet</class>
+    <class>dev.megascus.samples.jsf.petclinic.vet.Specialty</class>
+
+    <properties>
+      <!-- Hibernate properties -->
+      <property name="hibernate.dialect" value="org.hibernate.dialect.H2Dialect"/>
+      <property name="hibernate.show_sql" value="true"/>
+      <property name="hibernate.format_sql" value="true"/>
+      <property name="hibernate.physical_naming_strategy" value="org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy"/>
+
+      <!-- Do not auto-create schema - we'll initialize via SQL scripts -->
+      <property name="hibernate.hbm2ddl.auto" value="none"/>
+    </properties>
+  </persistence-unit>
+
+</persistence>
